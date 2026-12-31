@@ -1,0 +1,432 @@
+@import "tailwindcss";
+
+:root {
+  --fundo: #fafaf8;
+  --superficie: #ffffff;
+  --tinta: #16181a;
+  --cinza: #6b7280;
+  --linha: #e3e5e0;
+  --acento: #0b5563;
+  --fundo-painel: #090a0d;
+  --fonte-titulo: Archivo, system-ui, sans-serif;
+  --fonte-texto: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--fundo-painel);
+    color: #f4f4f2;
+    font-family: var(--fonte-texto);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-titulo,
+  .num-tabular {
+    font-family: var(--fonte-titulo);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Cards spotlight glow */
+.spotlight {
+  position: relative;
+  background: rgba(17, 19, 23, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  color: #f4f4f2;
+  overflow: hidden;
+  contain: layout style;
+}
+
+.spotlight::before {
+  content: "";
+  position: absolute;
+  left: var(--mx, 50%);
+  top: var(--my, 50%);
+  transform: translate(-50%, -50%);
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(var(--glow, 34 211 238) / 0.30) 0%,
+    rgb(var(--glow, 34 211 238) / 0.10) 42%,
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  padding: 1.5px;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(var(--glow, 34 211 238) / 0.95) 0%,
+    rgb(var(--glow, 34 211 238) / 0.35) 45%,
+    transparent 72%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight:hover::before,
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+}
+
+.spotlight:focus-visible {
+  outline: 2px solid rgb(var(--glow, 34 211 238));
+  outline-offset: 2px;
+}
+
+.glow-azul { --glow: 59 130 246; }
+.glow-roxo { --glow: 168 85 247; }
+.glow-verde { --glow: 34 197 94; }
+.glow-vermelho { --glow: 239 68 68; }
+.glow-laranja { --glow: 249 115 22; }
+.glow-ciano { --glow: 34 211 238; }
+
+/* Botões liquid metal */
+@property --angulo {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes liquid-giro {
+  to {
+    --angulo: 360deg;
+  }
+}
+
+@keyframes liquid-onda {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+.liquid-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  overflow: hidden;
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 0.55rem 1.25rem;
+  background: linear-gradient(#262626, #050505);
+  color: #e8eaed;
+  font-weight: 600;
+  border: 1px solid transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 6px 16px rgba(0, 0, 0, 0.35);
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.2s ease;
+}
+
+.liquid-btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--angulo, 0deg),
+    #5b6470,
+    #f9fafb,
+    #8b95a3,
+    #e8ecf1,
+    #454d59,
+    #f3f4f6,
+    #7c8694,
+    #ffffff,
+    #5b6470
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: liquid-giro 5s linear infinite;
+  pointer-events: none;
+}
+
+.liquid-btn:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 8px 22px rgba(255, 255, 255, 0.12);
+}
+
+.liquid-btn:hover::before {
+  animation-duration: 1.6s;
+}
+
+.liquid-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.liquid-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: translate(-50%, -50%) scale(0);
+  animation: liquid-onda 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+.liquid-btn.ativo {
+  background: linear-gradient(#ffffff, #c9d1db);
+  color: #000000;
+  font-weight: 700;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
+}
+
+.liquid-btn.ativo::before {
+  animation-duration: 1.8s;
+}
+
+.liquid-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.liquid-btn:focus-visible {
+  outline: 2px solid #e8eaed;
+  outline-offset: 2px;
+}
+
+.liquid-btn.largura-toda {
+  width: 100%;
+}
+
+.liquid-btn.menu-lateral {
+  text-align: left;
+  justify-content: flex-start;
+  min-height: 40px;
+  padding: 0.45rem 0.9rem;
+}
+
+.liquid-btn.pequeno {
+  min-height: 36px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.875rem;
+}
+
+.liquid-btn.linha-lista {
+  border-radius: 26px;
+  text-align: left;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.7rem 1.15rem;
+}
+
+/* Native <dialog> scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-btn::before,
+  .liquid-ripple {
+    animation: none;
+  }
+  .spotlight::before,
+  .spotlight::after {
+    transition: none;
+  }
+}
+
+/* Representações 3D em CSS puro para os cards de portfólio */
+.scene3d-stage {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 184px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    radial-gradient(circle at 50% 45%, rgb(var(--glow, 34 211 238) / 0.18), transparent 62%),
+    rgba(5, 6, 9, 0.9);
+  perspective: 680px;
+  overflow: hidden;
+}
+
+.scene3d-tilt {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s ease-out;
+}
+
+@keyframes s3d-spin {
+  from {
+    transform: rotateX(-20deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(-20deg) rotateY(360deg);
+  }
+}
+
+@keyframes s3d-float {
+  0%, 100% {
+    transform: rotateX(56deg) rotateZ(-30deg) translateZ(0px);
+  }
+  50% {
+    transform: rotateX(56deg) rotateZ(-30deg) translateZ(10px);
+  }
+}
+
+@keyframes s3d-ring-spin {
+  from {
+    transform: rotateX(68deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(68deg) rotateZ(360deg);
+  }
+}
+
+.scene3d-cube {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  transform-style: preserve-3d;
+  animation: s3d-spin 12s linear infinite;
+}
+
+.scene3d-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  border: 1.5px solid rgb(var(--glow, 34 211 238) / 0.78);
+  background: linear-gradient(
+    135deg,
+    rgb(var(--glow, 34 211 238) / 0.22),
+    rgba(255, 255, 255, 0.04)
+  );
+  box-shadow: inset 0 0 18px rgb(var(--glow, 34 211 238) / 0.22);
+}
+
+.f-front { transform: translateZ(37px); }
+.f-back { transform: rotateY(180deg) translateZ(37px); }
+.f-right { transform: rotateY(90deg) translateZ(37px); }
+.f-left { transform: rotateY(-90deg) translateZ(37px); }
+.f-top { transform: rotateX(90deg) translateZ(37px); }
+.f-bottom { transform: rotateX(-90deg) translateZ(37px); }
+
+.scene3d-stack {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  transform-style: preserve-3d;
+  animation: s3d-float 5.5s ease-in-out infinite;
+}
+
+.scene3d-plate {
+  position: absolute;
+  inset: 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgb(var(--glow, 59 130 246) / 0.8);
+  background: rgb(var(--glow, 59 130 246) / 0.16);
+  box-shadow: 0 0 22px rgb(var(--glow, 59 130 246) / 0.25);
+}
+
+.p-1 { transform: translateZ(-22px); opacity: 0.55; }
+.p-2 { transform: translateZ(0px); opacity: 0.8; }
+.p-3 { transform: translateZ(22px); }
+
+.scene3d-orbit {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+}
+
+.scene3d-core {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff, rgb(var(--glow, 168 85 247)));
+  box-shadow: 0 0 28px rgb(var(--glow, 168 85 247) / 0.75);
+}
+
+.scene3d-ring {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1.5px solid rgb(var(--glow, 168 85 247) / 0.75);
+  border-top-color: #f4f4f2;
+  animation: s3d-ring-spin 6.5s linear infinite;
+}
+
+.r-2 {
+  inset: 18px;
+  animation-duration: 9.5s;
+  animation-direction: reverse;
+  border-color: rgba(255, 255, 255, 0.35);
+  border-left-color: rgb(var(--glow, 168 85 247));
+}
+
+.scene3d-prism {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  transform-style: preserve-3d;
+  animation: s3d-spin 14s linear infinite;
+}
+
+.scene3d-facet {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  border: 1.5px solid rgb(var(--glow, 34 197 94) / 0.8);
+  background: linear-gradient(160deg, rgb(var(--glow, 34 197 94) / 0.2), transparent);
+}
+
+.s-1 { transform: rotateY(0deg) translateZ(26px); }
+.s-2 { transform: rotateY(90deg) translateZ(26px); }
+.s-3 { transform: rotateY(180deg) translateZ(26px); }
+.s-4 { transform: rotateY(-90deg) translateZ(26px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene3d-cube,
+  .scene3d-stack,
+  .scene3d-ring,
+  .scene3d-prism {
+    animation: none;
+  }
+  .scene3d-tilt {
+    transition: none;
+  }
+}
